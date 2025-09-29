@@ -1,0 +1,527 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to use specified color scheme: #7F55B1, #9B7EBD, #F49BAB, #FFE1E0 */
+  --background: oklch(1 0 0); /* Pure white background */
+  --foreground: oklch(0.2 0.01 240); /* Dark text */
+  --card: oklch(0.99 0.005 240); /* Slightly off-white cards */
+  --card-foreground: oklch(0.2 0.01 240);
+  --popover: oklch(0.99 0.005 240);
+  --popover-foreground: oklch(0.2 0.01 240);
+
+  /* Primary: #7F55B1 - Deep purple */
+  --primary: oklch(0.45 0.15 290);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary: #9B7EBD - Light purple */
+  --secondary: oklch(0.6 0.12 290);
+  --secondary-foreground: oklch(1 0 0);
+
+  --muted: oklch(0.97 0.005 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+
+  /* Accent: #F49BAB - Pink */
+  --accent: oklch(0.75 0.15 350);
+  --accent-foreground: oklch(0.1 0.01 240);
+
+  /* Light accent: #FFE1E0 - Very light pink */
+  --accent-light: oklch(0.95 0.05 350);
+  --accent-light-foreground: oklch(0.2 0.01 240);
+
+  --destructive: oklch(0.6 0.2 15);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.005 240);
+  --input: oklch(0.98 0.005 240);
+  --ring: oklch(0.45 0.15 290);
+
+  /* Chart colors using the specified palette */
+  --chart-1: oklch(0.45 0.15 290); /* #7F55B1 */
+  --chart-2: oklch(0.6 0.12 290); /* #9B7EBD */
+  --chart-3: oklch(0.75 0.15 350); /* #F49BAB */
+  --chart-4: oklch(0.95 0.05 350); /* #FFE1E0 */
+  --chart-5: oklch(0.6 0.2 15); /* Danger red */
+
+  /* Rounded corners for modern look */
+  --radius: 1rem;
+
+  --sidebar: oklch(0.99 0.005 240);
+  --sidebar-foreground: oklch(0.2 0.01 240);
+  --sidebar-primary: oklch(0.45 0.15 290);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.97 0.005 240);
+  --sidebar-accent-foreground: oklch(0.2 0.01 240);
+  --sidebar-border: oklch(0.92 0.005 240);
+  --sidebar-ring: oklch(0.45 0.15 290);
+
+  /* Status colors using the new palette */
+  --color-success: oklch(0.6 0.12 290); /* Light purple for success */
+  --color-warning: oklch(0.75 0.15 350); /* Pink for warning */
+  --color-danger: oklch(0.6 0.2 15); /* Red for danger */
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+}
+
+/* Added smooth scroll behavior and auto-scroll to top functionality */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Updated hero gradient with new color scheme */
+.hero-gradient {
+  background: linear-gradient(135deg, #7f55b1 0%, #9b7ebd 50%, #f49bab 100%);
+}
+
+/* Added glassmorphism effects and modern animations */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card effect */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-xl;
+    border-radius: var(--radius);
+  }
+
+  /* Enhanced navigation with smooth scrolling and underline animations */
+  .nav-link {
+    @apply relative text-muted-foreground hover:text-foreground transition-all duration-300 cursor-pointer;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #7f55b1, #9b7ebd);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Modern navigation with smooth underline animations */
+  .nav-link-enhanced {
+    @apply relative text-muted-foreground hover:text-foreground transition-all duration-300;
+    position: relative;
+  }
+
+  .nav-link-enhanced::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 1px;
+  }
+
+  .nav-link-enhanced:hover::after {
+    width: 100%;
+  }
+
+  /* Fade-in animation for content */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .fade-in-delay-1 {
+    animation-delay: 0.2s;
+  }
+
+  .fade-in-delay-2 {
+    animation-delay: 0.4s;
+  }
+
+  .fade-in-delay-3 {
+    animation-delay: 0.6s;
+  }
+
+  /* Smooth hover animations for cards and buttons */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/25;
+  }
+
+  /* Modern button styles */
+  .btn-modern {
+    @apply px-8 py-4 font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+
+  /* Status indicators with medical colors */
+  .status-healthy {
+    @apply text-green-700 bg-green-50 border-green-200;
+  }
+
+  .status-moderate {
+    @apply text-amber-700 bg-amber-50 border-amber-200;
+  }
+
+  .status-high-risk {
+    @apply text-red-700 bg-red-50 border-red-200;
+  }
+
+  /* Centered hero section */
+  .hero-centered {
+    @apply min-h-screen flex items-center justify-center text-center;
+  }
+
+  /* Modern typography */
+  .heading-modern {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  .text-modern {
+    @apply leading-relaxed text-pretty;
+  }
+
+  /* Floating animation for chatbot */
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse glow effect for important elements */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Scale in animation for modals and popups */
+  .scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  /* Slide up animation for content */
+  .slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  /* Interactive button with ripple effect */
+  .btn-ripple {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-ripple::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-ripple:active::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Enhanced glassmorphism with better backdrop effects */
+  .glass-card-enhanced {
+    @apply bg-white/90 backdrop-blur-2xl border border-white/30 shadow-2xl;
+    border-radius: var(--radius);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* Futuristic border animation */
+  .border-animate {
+    position: relative;
+    background: linear-gradient(45deg, transparent, rgba(8, 145, 178, 0.1), transparent);
+    background-size: 200% 200%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Enhanced hover effects with smooth transitions */
+  .hover-lift-enhanced {
+    @apply transition-all duration-500 ease-out hover:scale-105 hover:shadow-2xl hover:-translate-y-2;
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Loading skeleton with shimmer */
+  .skeleton-shimmer {
+    @apply bg-gray-200 rounded animate-pulse;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Smooth focus rings for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 transition-all duration-200;
+  }
+
+  /* Enhanced card hover with glow effect */
+  .card-glow-hover {
+    @apply transition-all duration-300 hover:shadow-xl;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-glow-hover:hover {
+    box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15), 0 0 0 1px rgba(8, 145, 178, 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Typing indicator animation */
+  .typing-dot {
+    @apply w-2 h-2 bg-gray-400 rounded-full;
+    animation: typing 1.4s infinite ease-in-out;
+  }
+
+  .typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+  .typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+  .typing-dot:nth-child(3) {
+    animation-delay: 0s;
+  }
+
+  /* Smooth page transitions */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Responsive chatbot positioning */
+  .chatbot-container {
+    @apply fixed bottom-4 right-4 z-50;
+  }
+
+  @media (max-width: 640px) {
+    .chatbot-container {
+      @apply bottom-2 right-2;
+    }
+  }
+}
+
+/* Added keyframe animations for smooth effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(8, 145, 178, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(8, 145, 178, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* Enhanced accessibility and focus management */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-card,
+  .glass-card-enhanced {
+    @apply bg-white border-2 border-gray-900;
+    backdrop-filter: none;
+  }
+}
+
+/* Dark mode enhancements (future-proofing) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.1 0.01 240);
+    --foreground: oklch(0.9 0.01 240);
+    --card: oklch(0.12 0.01 240);
+    --card-foreground: oklch(0.9 0.01 240);
+  }
+}
